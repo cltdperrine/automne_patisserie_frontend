@@ -6,6 +6,7 @@ import { CartContext } from "../context/CartContext";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { ordersApi } from "../lib/api";
+import { getNextPickupDates } from "../utils/pickupDates";
 
 export default function Checkout() {
   const { cartItems, clearCart } = useContext(CartContext);
@@ -34,8 +35,11 @@ export default function Checkout() {
     setFormData((prev) => ({
       ...prev,
       [name]: value,
+      ...(name === "pickupLocation" ? { pickupDate: "" } : {}),
     }));
   }
+
+  const pickupDates = getNextPickupDates(formData.pickupLocation);
 
   const navigate = useNavigate();
 
@@ -245,15 +249,20 @@ export default function Checkout() {
                   name="pickupDate"
                   value={formData.pickupDate}
                   onChange={handleChange}
+                  disabled={!formData.pickupLocation}
                   className="mt-4 h-[52px] w-full rounded-[10px] border border-[#D9D9D9] px-4 outline-none"
                 >
-                  <option value="">Choisissez une date</option>
+                  <option value="">
+                    {formData.pickupLocation
+                      ? "Choisissez une date"
+                      : "Choisissez d'abord un lieu"}
+                  </option>
 
-                  <option value="2026-06-20">Samedi 20 juin 2026</option>
-
-                  <option value="2026-06-27">Samedi 27 juin 2026</option>
-
-                  <option value="2026-07-04">Samedi 4 juillet 2026</option>
+                  {pickupDates.map((date) => (
+                    <option key={date.value} value={date.value}>
+                      {date.label}
+                    </option>
+                  ))}
                 </select>
               </div>
               <button
