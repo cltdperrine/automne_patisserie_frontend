@@ -41,7 +41,7 @@ export default function Hero() {
           </p>
 
           <Link
-            to="/products/53ada1a3-30f0-46bc-a044-32ec4e7a95e6"
+            to="/products/55cb63a7-8a49-48ee-8b1b-0f793eb5a3eb"
             className="mt-8 inline-block bg-[#5C1F0F] px-8 py-4 text-white transition hover:opacity-90"
           >
             Commander

@@ -11,6 +11,8 @@ export default function SingleProduct() {
 
   const [product, setProduct] = useState(null);
 
+  const [error, setError] = useState("");
+
   const { addToCart } = useContext(CartContext);
 
   useEffect(() => {
@@ -21,8 +23,24 @@ export default function SingleProduct() {
       })
       .catch((error) => {
         console.error(error);
+        setError(
+          error.response?.status === 404
+            ? "Ce produit n'existe pas ou n'est plus disponible."
+            : "Impossible de charger le produit.",
+        );
       });
   }, [id]);
+
+  if (error) {
+    return (
+      <div className="px-6 py-24 text-center">
+        <p className="text-[#6B6B6B]">{error}</p>
+        <Link to="/products" className="mt-6 inline-block underline">
+          Voir tous les produits
+        </Link>
+      </div>
+    );
+  }
 
   if (!product) {
     return <p>Chargement...</p>;
